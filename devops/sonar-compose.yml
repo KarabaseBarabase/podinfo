@@ -1,0 +1,28 @@
+services:
+  sonarqube:
+    image: sonarqube:community
+    container_name: releaseguard-sonar
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:9000:9000"
+
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_extensions:/opt/sonarqube/extensions
+      - sonar_logs:/opt/sonarqube/logs
+
+    networks:
+      - sonar_network
+
+volumes:
+  sonar_data:
+  sonar_extensions:
+  sonar_logs:
+
+networks:
+  sonar_network:
+    name: releaseguard-sonar-net

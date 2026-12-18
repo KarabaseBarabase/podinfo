@@ -19,6 +19,7 @@ RUN CGO_ENABLED=0 go build -ldflags "-s -w \
     -a -o bin/podcli cmd/podcli/*
 
 FROM alpine:3.24
+RUN apk --no-cache upgrade
 
 ARG BUILD_DATE
 ARG VERSION
